@@ -1,10 +1,9 @@
 from collections import Counter
 from functools import reduce
+from util import puzzle_input_as_lines
 
-with open("input.txt") as file:
-    id_counts = Counter([int(line.rstrip()) for line in file])
-    max_ids = sorted(id_counts, key=id_counts.get, reverse=True)[:3]
-    print(max_ids)
-    result = reduce(lambda x, y: x * y, max_ids)
-    print(result)
+id_counts = Counter([int(line) for line in puzzle_input_as_lines("day01.txt")])
+max_ids = sorted(id_counts, key=id_counts.get, reverse=True)[:3]
+result = reduce(lambda x, y: x * y, max_ids)
+print(result)
 
