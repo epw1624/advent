@@ -1,4 +1,6 @@
 *.txt
 __pycache__
 *.log
+.vscode
+target/
 
