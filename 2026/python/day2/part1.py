@@ -5,7 +5,7 @@ COLOURS = ["r", "o", "y", "g", "b", "v"]
 def distance(c1, c2):
     index1, index2 = COLOURS.index(c1), COLOURS.index(c2)
     if index1 == index2:
-        return 6
+        return len(COLOURS)
     elif index2 > index1:
         return index2 - index1
     else:
@@ -16,8 +16,7 @@ if __name__ == "__main__":
     total_dist = 0
     curr = "r"
 
-    for i, c in enumerate(input):
-        dist = distance(curr, c)
+    for c in input:
         total_dist += distance(curr, c)
         curr = c
 
