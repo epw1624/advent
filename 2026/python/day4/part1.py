@@ -6,8 +6,7 @@ def check_subsequence_length(barcode, length):
     while index < len(barcode):
         for i, c in enumerate(subsequence):
             # Don't overshoot the end of the barcode;
-            # These are essentially wildcards anyway
-            if index + i < len(barcode):
+            if index + i < len(barcode): # Don't overshoot the end of the barcode
                 barcode_char = barcode[index + i]
                 if barcode_char == '?' or barcode_char == c:
                     continue
@@ -15,7 +14,7 @@ def check_subsequence_length(barcode, length):
                     # Update the subsequence to match the new requirement
                     subsequence[i] = barcode_char
                 else:
-                    # Had a mismatch in the string, this barcode length is impossible
+                    # Had a mismatch in the string, this subsequence length is impossible
                     return False
         index += len(subsequence)
     return True
